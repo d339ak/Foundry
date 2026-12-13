@@ -113,6 +113,57 @@ forge script script/DeploySimpleStorage.s.sol --rpc-url http://127.0.0.1:8545 --
 
 <br>
 
+📄 commands.md – full new "## Cast" section (ready to paste)
+
+## Cast
+
+- `cast --help` — list everything Cast can do
+- `cast --to-base <hex> dec` — convert a hex value to a normal number
+  - `cast --to-base 0xb296a dec` → 731498 (the `gas` field in our SimpleStorage deploy)
+
+---
+
+<br>
+
+Cast - Saving a private key safely (keystore)
+
+- `cast wallet import defaultKey --interactive` — imports a private key, encrypts it with a password and saves it as a keystore account named 'defaultKey'. Shows its address (giving the address later is now optional in the new Foundry version).
+- `cast wallet list` — list all saved keystore accounts by name (no keys or passwords shown or asked)
+
+---
+
+<br>
+
+Cast - Interacting with Contracts
+
+Before you start
+
+- Anvil must be running in its own terminal. "Connection refused" = Anvil is not running.
+- Anvil starts empty every time, so deploy the contract again first.
+- In every new terminal: cd into the project folder, then `source .env` (otherwise: "a value is required for '--rpc-url' but none was supplied")
+- Contract address: `broadcast/DeploySimpleStorage.s.sol/31337/run-latest.json` → `contractAddress` (only `forge script` writes this file, `forge create` only prints the address in the terminal)
+
+Help
+
+- `cast send --help` — to view help about send
+- `cast call --help` — to view help about call
+
+Send and read
+
+- `cast send <contract address> "function(datatypesOfParams)" <values> --rpc-url $RPC_URL --account defaultKey` — sends a transaction (changes state, costs gas). Asks for the keystore password.
+  - `cast send 0x5fbdb2315678afecb367f032d93f642f64180aa3 "store(uint256)" 123 --rpc-url $RPC_URL --account defaultKey` — example
+- `cast call <contract address> "function()" --rpc-url $RPC_URL` — only reads, free, no transaction. Returns the value in hex.
+  - `cast call 0x5fbdb2315678afecb367f032d93f642f64180aa3 "retrieve()" --rpc-url $RPC_URL` — example, returns 0x...7b
+- `cast --to-base <hex> dec` — turn the hex result into a normal number
+  - `cast --to-base 0x000000000000000000000000000000000000000000000000000000000000007b dec` → 123
+
+Checking a transaction
+
+- `cast receipt <tx hash> --rpc-url $RPC_URL` — shows `status` (1 = success) and `to` (the address it went to)
+- ⚠️ A send to an address with no contract still shows status 1 (success), because there is no code there to fail. Make sure `to` is the same address you use in `cast call`.
+
+<br>
+
 ## Foundry output files (broadcast folder)
 
 Where the files are
@@ -151,24 +202,25 @@ How to check a run is fresh
 
 <br>
 
-## Cast
-
-- `cast --help` — list everything Cast can do
-- `cast --to-base <hex> dec` — convert a hex value to a normal number
-  - `cast --to-base 0xb296a dec` → 731498 (the `gas` field in our SimpleStorage deploy)
-- `cast wallet import defaultKey --interactive` - Imports a private key interactively and encrypts it with a password, then it saves it as 'keystore account' with name 'defaultKey'. Returns the 'Address' of the 'keystore account' which you will need to use later each time you use this keystore account, now optional in the new Foundry version.
-- `cast wallet list` - List all saved keystore accounts by name (no keys or passwords shown or asked)
-
-<br>
-
 ## Terminal
+
+📄 commands.md – full new "History" section (ready to paste)
 
 History
 
-- `history` — list the commands you ran before
+- `history` — list the commands you ran before (each one has a line number)
 - `history > history.txt` — save the history into a file (easier to copy from VS Code)
 - `history | tail -n 100` — show only the last 100 commands
 - Check history for any real private key before sharing it anywhere.
+
+Deleting commands from history
+
+- `history -d 152` — delete line 152
+- `history -d 150-152` — delete lines 150 to 152 (a range, only for lines next to each other)
+- Lines in different places: delete one by one, biggest number first (deleting a smaller one first moves all the numbers after it down by one)
+- `history -w` — save the change to the history file (~/.bash_history)
+- Run these in the same terminal where the command was typed. Another open terminal keeps its own copy and adds it back when it closes.
+- Many lines to delete: close all other terminals, then `code ~/.bash_history` and delete the lines in VS Code
 
 ---
 
@@ -259,6 +311,7 @@ Fixing mistakes
 
 - `git rm -r --cached <folder>` — stop tracking on GitHub, keep on laptop
   - `git rm -r --cached Simple-Storage/lib`
+- 00-Audits/ added to ~/Foundry/.gitignore — whole folder ignored (shows grey in VS Code)
 
 <br>
 
