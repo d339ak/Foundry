@@ -1,7 +1,11 @@
 cache/
 lib/
 out/
+zkout/
 **/broadcast/*/31337/
 **/broadcast/**/dry-run/
+**/broadcast/*/260/
 .env
 00-Audits/
+anvil-zksync.log
+foundryup-zksync
